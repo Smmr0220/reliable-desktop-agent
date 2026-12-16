@@ -1,0 +1,15 @@
+* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.xlsx binary
+*.png binary
+*.gif binary
+*.mp4 binary
+/runs export-ignore
+/.baseline export-ignore
+/.venv export-ignore
+/.experiment-tools export-ignore

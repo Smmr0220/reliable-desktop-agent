@@ -1,0 +1,385 @@
+{
+  "screen_bounds": {
+    "3": "import pyautogui; import pyautogui; pyautogui.click(740, 29, clicks=1, button='left'); ",
+    "10": "import pyautogui; import pyautogui; pyautogui.click(3850, 85, clicks=1, button='left'); "
+  },
+  "reused_id": {
+    "initial": {
+      "Release.txt": {
+        "id": [
+          1
+        ],
+        "dirty": true
+      },
+      "Personal.txt": {
+        "id": [
+          2
+        ],
+        "dirty": true
+      },
+      "Changes.txt": {
+        "id": [
+          3
+        ],
+        "dirty": true
+      }
+    },
+    "at_stop": {
+      "Release.txt": {
+        "id": [
+          1
+        ],
+        "dirty": true
+      },
+      "Personal.txt": {
+        "id": [
+          3
+        ],
+        "dirty": true
+      },
+      "Changes.txt": {
+        "id": [
+          4
+        ],
+        "dirty": true
+      }
+    }
+  },
+  "excel_repeat": [
+    {
+      "plan": "agent.click(\"The 'Info' (信息) tab in the left sidebar of the Excel Backstage view\", 1, \"left\")",
+      "strategy": "KEEP",
+      "screen_hash": "eafdbca7afa57a21fd584771e9faecdfe633e940f2fe7d3ea6ea96f9d350b5cf"
+    },
+    {
+      "plan": "agent.click(\"The 'Info' (信息) tab in the left sidebar, located below 'Open' (打开) and above 'Save' (保存)\", 1, \"left\")",
+      "strategy": "SWITCH",
+      "screen_hash": "b7d0f1448b375981df243f854c1a0e45961c45f0d137de3a23efa70281306293"
+    },
+    {
+      "plan": "agent.click(\"The 'Info' (信息) tab in the left sidebar, located below 'Open' (打开) and above 'Save' (保存)\", 1, \"left\")",
+      "strategy": "SWITCH",
+      "screen_hash": "b7d0f1448b375981df243f854c1a0e45961c45f0d137de3a23efa70281306293"
+    },
+    {
+      "plan": "agent.click(\"The 'Info' (信息) tab in the left sidebar, located below 'Open' (打开) and above 'Save' (保存)\", 1, \"left\")",
+      "strategy": "SWITCH",
+      "screen_hash": "b7d0f1448b375981df243f854c1a0e45961c45f0d137de3a23efa70281306293"
+    },
+    {
+      "plan": "agent.click(\"The 'Info' (信息) tab in the left sidebar, located below 'Open' (打开) and above 'Save' (保存)\", 1, \"left\")",
+      "strategy": "SWITCH",
+      "screen_hash": "b7d0f1448b375981df243f854c1a0e45961c45f0d137de3a23efa70281306293"
+    }
+  ],
+  "cancelled": [
+    {
+      "plan": "agent.click(\"The close button (x) on the 'Invoice preview' tab\", 1, \"left\")",
+      "strategy": "SWITCH",
+      "screen_hash": "3e7ea487aa36fb3dd284c1022f570ce7d7de44c5c92231ec5e9a49ab1cccb873",
+      "previous": {
+        "stopped": "Blocked before execution: close current. Would also close 'Client draft'. This exceeds the confirmed task scope. Choose a narrower operation on the requested items. Do not ask the user.",
+        "sent": [],
+        "feedback": "Window input interrupted. Blocked before execution: close current. Would also close 'Client draft'. This exceeds the confirmed task scope. Choose a narrower operation on the requested items. Do not ask the user. Sent: nothing. Inspect the current screenshot and continue only the unfinished work. Do not repeat earlier edits without checking their effect."
+      }
+    },
+    {
+      "plan": "agent.click(\"The close button (x) on the 'Invoice preview' tab\", 1, \"left\")",
+      "strategy": "SWITCH",
+      "screen_hash": "3e7ea487aa36fb3dd284c1022f570ce7d7de44c5c92231ec5e9a49ab1cccb873",
+      "previous": {
+        "stopped": "The observed control disappeared, changed or is covered. Click not sent.",
+        "sent": [],
+        "feedback": "Window input interrupted. The observed control disappeared, changed or is covered. Click not sent. Sent: nothing. Inspect the current screenshot and continue only the unfinished work. Do not repeat earlier edits without checking their effect."
+      }
+    },
+    {
+      "plan": "agent.click(\"The 'Invoice preview' tab\", 1, \"right\")",
+      "strategy": "SWITCH",
+      "screen_hash": "3e7ea487aa36fb3dd284c1022f570ce7d7de44c5c92231ec5e9a49ab1cccb873",
+      "previous": {
+        "stopped": "The observed control disappeared, changed or is covered. Click not sent.",
+        "sent": [],
+        "feedback": "Window input interrupted. The observed control disappeared, changed or is covered. Click not sent. Sent: nothing. Inspect the current screenshot and continue only the unfinished work. Do not repeat earlier edits without checking their effect."
+      }
+    }
+  ],
+  "content": {
+    "conditions": {
+      "C1": "The order number '8024' is typed into the Release.txt file.",
+      "C2": "The Release.txt file is saved.",
+      "C3": "The Chrome window remains open.",
+      "C4": "The VS Code window remains open."
+    },
+    "success_cues": {
+      "C1": {
+        "cue": "The text '8024' is visible in the editor area of the Release.txt file in VS Code.",
+        "exact": true,
+        "requires_content": true
+      },
+      "C2": {
+        "cue": "The tab for Release.txt in VS Code does not show an unsaved indicator (e.g., a dot).",
+        "exact": false
+      },
+      "C3": {
+        "cue": "The Chrome window titled 'Orders - Google Chrome' is visible.",
+        "exact": false
+      },
+      "C4": {
+        "cue": "The VS Code window is visible.",
+        "exact": false
+      }
+    },
+    "objects": {
+      "state-1": {
+        "kind": "window",
+        "title": "Release.txt - Visual Studio Code",
+        "states": [
+          "open",
+          "selected"
+        ],
+        "window": [
+          1,
+          1
+        ]
+      },
+      "state-2": {
+        "kind": "window",
+        "title": "Orders - Google Chrome",
+        "states": [
+          "open"
+        ],
+        "window": [
+          2,
+          2
+        ]
+      },
+      "state-3": {
+        "kind": "document",
+        "title": "Release.txt",
+        "states": [
+          "open",
+          "selected",
+          "saved"
+        ],
+        "window": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "caption": {
+    "condition": "The saved draft remains visible in the browser.",
+    "cue": {
+      "cue": "The browser window titled 'Draft open - Google Chrome' is open and the content is displayed.",
+      "exact": false,
+      "object_states": [
+        {
+          "kind": "window",
+          "title": "Draft open - Google Chrome",
+          "state": "open"
+        }
+      ]
+    },
+    "initial": "Draft open - Google Chrome",
+    "samples": [
+      {
+        "step": 2,
+        "objects": {
+          "state-1": {
+            "window": [
+              123,
+              42
+            ],
+            "kind": "window",
+            "title": "Draft saved - Google Chrome",
+            "states": [
+              "open",
+              "selected"
+            ],
+            "application": "chrome.exe"
+          },
+          "state-2": {
+            "window": [
+              123,
+              42
+            ],
+            "kind": "tab",
+            "title": "Draft saved",
+            "states": [
+              "open",
+              "selected"
+            ]
+          }
+        },
+        "row": {
+          "condition_id": "C3",
+          "status": "met",
+          "observed": "The browser window is open and the saved draft content is displayed.",
+          "evidence_ids": [
+            "state-1",
+            "state-2"
+          ],
+          "missing_fact": "",
+          "evidence_kind": "application_state",
+          "object_states": [
+            {
+              "kind": "window",
+              "title": "Draft saved - Google Chrome",
+              "state": "open"
+            }
+          ]
+        }
+      },
+      {
+        "step": 4,
+        "objects": {
+          "state-1": {
+            "window": [
+              123,
+              42
+            ],
+            "kind": "window",
+            "title": "Draft saved - Google Chrome",
+            "states": [
+              "open",
+              "selected"
+            ],
+            "application": "chrome.exe"
+          },
+          "state-2": {
+            "window": [
+              123,
+              42
+            ],
+            "kind": "tab",
+            "title": "Draft saved",
+            "states": [
+              "open",
+              "selected"
+            ]
+          }
+        },
+        "row": {
+          "condition_id": "C3",
+          "status": "met",
+          "observed": "The browser window titled 'Draft saved - Google Chrome' is open and the saved draft content is displayed.",
+          "evidence_ids": [
+            "state-1",
+            "state-2"
+          ],
+          "missing_fact": "",
+          "evidence_kind": "application_state",
+          "object_states": [
+            {
+              "kind": "window",
+              "title": "Draft saved - Google Chrome",
+              "state": "open"
+            }
+          ]
+        }
+      },
+      {
+        "step": 9,
+        "objects": {
+          "state-1": {
+            "window": [
+              123,
+              42
+            ],
+            "kind": "window",
+            "title": "Draft saved - Google Chrome",
+            "states": [
+              "open",
+              "selected"
+            ],
+            "application": "chrome.exe"
+          },
+          "state-2": {
+            "window": [
+              123,
+              42
+            ],
+            "kind": "tab",
+            "title": "Draft saved",
+            "states": [
+              "open",
+              "selected"
+            ]
+          }
+        },
+        "row": {
+          "condition_id": "C3",
+          "status": "met",
+          "observed": "The browser window titled 'Draft saved - Google Chrome' is open and the saved draft content is displayed.",
+          "evidence_ids": [
+            "state-1",
+            "state-2"
+          ],
+          "missing_fact": "",
+          "evidence_kind": "application_state",
+          "object_states": [
+            {
+              "kind": "window",
+              "title": "Draft saved - Google Chrome",
+              "state": "open"
+            },
+            {
+              "kind": "tab",
+              "title": "Draft saved",
+              "state": "open"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "closed_tabs": [
+    {
+      "titles": [
+        "Orders",
+        "Invoice preview",
+        "Receipt preview",
+        "Client draft"
+      ],
+      "allowed": {
+        "edit": [],
+        "save": [],
+        "close": [
+          2,
+          3
+        ],
+        "quit": false
+      }
+    },
+    {
+      "titles": [
+        "Orders",
+        "Receipt preview",
+        "Client draft"
+      ],
+      "allowed": {
+        "edit": [],
+        "save": [],
+        "close": [
+          2,
+          3
+        ],
+        "quit": false
+      }
+    },
+    {
+      "titles": [
+        "Orders",
+        "Client draft"
+      ],
+      "allowed": {
+        "edit": [],
+        "save": [],
+        "close": [],
+        "quit": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Local build and interpreter state
+.venv/
+.venv-*/
+.uv-cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+build/
+dist/
+*.whl
+
+# Local configuration, upstream checkout and experiments
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.baseline/
+.experiment-tools/
+runs/
+logs/
+*.log
+*.pem
+*.key

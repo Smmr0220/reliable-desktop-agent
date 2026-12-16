@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reliable-desktop-agent"
+version = "0.1.0"
+description = "Windows desktop agent with task verification, live input checks and workspace protection"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+classifiers = [
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.11",
+]
+dependencies = [
+    "anthropic>=0.40",
+    "backoff>=2.2",
+    "comtypes>=1.4",
+    "numpy>=1.26",
+    "openai>=1.76",
+    "pillow>=10",
+    "psutil>=6",
+    "pyautogui>=0.9.54",
+    "pyperclip>=1.9",
+    "pytesseract>=0.3.13",
+    "pywin32>=306",
+    "pywinauto>=0.6.8",
+]
+
+[project.scripts]
+desktop-agent = "desktop_agent.cli_app:main"
+
+[project.optional-dependencies]
+eval = ["openpyxl>=3.1.5", "websocket-client>=1.8"]
+
+[dependency-groups]
+dev = ["httpx>=0.27"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["desktop_agent", "desktop_agent.*"]
+
+[tool.uv]
+environments = ["sys_platform == 'win32'"]

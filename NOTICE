@@ -1,0 +1,12 @@
+Reliable Desktop Agent
+
+This distribution includes modified code from the S3 component of Agent-S by Simular AI.
+Upstream: https://github.com/simular-ai/Agent-S
+Revision: 4fb4bd9e67a1de575e5071b5a63afd19a115c2b0
+License: Apache License, Version 2.0 (see LICENSE).
+
+The upstream framework provides the screenshot-based agent loop, worker,
+grounding and model interfaces, and code delegation. This distribution
+modifies dispatch, tool feedback, model context handling and Windows
+execution. It adds task verification, live window and control checks,
+workspace impact review, and independent desktop evaluation.
