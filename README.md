@@ -120,4 +120,4 @@ uv run --locked desktop-agent @models --task 'Append Ready on a new line in Rele
 
 ## Acknowledgements
 
-本项目基于 [Agent-S](https://github.com/simular-ai/Agent-S) 开发。
+本项目基于开源框架 [Agent-S](https://github.com/simular-ai/Agent-S) 构建，在 Windows 桌面评测中使用 [Qwen](https://github.com/QwenLM) 理解界面并选择动作，使用 [UI-TARS](https://github.com/bytedance/UI-TARS) 定位控件。感谢这些项目的开发者和社区分享代码与模型，让我们能够在真实应用中复现问题并验证改进效果。
