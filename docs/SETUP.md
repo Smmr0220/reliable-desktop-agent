@@ -1,29 +1,42 @@
 # 服务配置与运行选项
 
-[快速开始](../README.md#快速开始) · [默认参数](../src/desktop_agent/runtime.py) · [命令行入口](../src/desktop_agent/cli_app.py) · [评测复现](EVALUATION.md)
+[快速开始](../README.md#快速开始) · [命令行入口](../src/desktop_agent/cli_app.py) · [评测复现](EVALUATION.md)
 
 ## 模型服务
 
-运行环境为 Windows 和 Python 3.11。在仓库根目录用 PowerShell 执行 `uv sync --locked`。模型权重和服务凭据需要另行准备。
+主模型读取截图并选择操作。定位模型根据截图和目标描述返回一个整数坐标对 `(x, y)`。两种角色可以共用同一服务，也可以使用不同的服务和密钥。
 
-| 参数 | 主决策模型 | 界面定位模型 |
+| 配置项 | 主模型 | 定位模型 |
 | --- | --- | --- |
-| 默认服务地址 | `http://127.0.0.1:18000/v1` | `http://127.0.0.1:18001/v1` |
-| 服务地址变量 | `QWEN_ENDPOINT_URL` | `UI_TARS_ENDPOINT_URL` |
-| 认证变量 | `QWEN_API_KEY` | `UI_TARS_API_KEY` |
-| 模型参数 | `--model` | `--ground_model` |
-| 默认模型名 | `qwen38-flash-next` | `ui-tars-1.5-7b` |
+| 服务类型 | `--provider` | `--ground_provider` |
+| 模型名 | `--model` | `--ground_model` |
+| 自定义 API 地址 | `--model_url` | `--ground_url` |
+| 单独指定密钥 | `--model_api_key` | `--ground_api_key` |
 
-服务需支持图像输入。模型名与部署服务的别名一致时可省略相应参数。程序读取进程环境变量，[.env.example](../.env.example) 仅提供示例，程序不会自动加载该文件。
+### 共用 OpenAI 兼容服务
 
-默认定位坐标尺度为 2408 × 1344。使用其他尺度时，按定位服务的坐标约定设置 `--grounding_width` 和 `--grounding_height`。可选文字选区功能依赖 Tesseract。
+[首页示例](../README.md#快速开始)使用一个支持图像输入的 Chat Completions 服务。两个角色都选择 `openai`，均使用同一 API 地址和 `OPENAI_API_KEY`。服务地址填写提供方给出的 API 基础路径，模型名称填写服务实际提供的 ID。
+
+### 分别配置模型
+
+主模型还可使用 `anthropic`、`qwen` 或 `vllm` 等适配器。可用模型取决于服务的图像输入和输出能力。以下示例分别使用 Anthropic 主模型和 OpenAI 兼容的定位服务。
 
 ```powershell
-uv run --locked desktop-agent --check-config
-uv run --locked desktop-agent --help
+$env:ANTHROPIC_API_KEY = '<YOUR_ANTHROPIC_API_KEY>'
+$env:UI_TARS_ENDPOINT_URL = '<YOUR_GROUNDING_BASE_URL>'
+$env:UI_TARS_API_KEY = '<YOUR_GROUNDING_API_KEY>'
+$models = @(
+    '--provider', 'anthropic', '--model', '<VISION_MODEL_ID>',
+    '--ground_provider', 'openai', '--ground_model', '<GROUNDING_MODEL_ID>'
+)
+uv run --locked desktop-agent @models --check-config
 ```
 
-`--check-config` 输出本地模型名、屏幕尺度、执行模式和预算，不向模型发送请求。`desktop-agent` 与 `python .\run_agent.py` 使用同一个入口。
+`UI_TARS_ENDPOINT_URL` 和 `UI_TARS_API_KEY` 是定位服务的环境变量名。需要独立密钥时同时设置这两项，避免定位服务回退到 `OPENAI_API_KEY`。Qwen 适配器使用 `QWEN_ENDPOINT_URL` 和 `QWEN_API_KEY`。程序读取当前进程的环境变量，不自动加载 [.env.example](../.env.example)。
+
+用 `--grounding_width` 和 `--grounding_height` 指定定位模型返回坐标所用的尺度。例如，模型将两个轴都归一化到 0–1000 时，传入 `--grounding_width 1000 --grounding_height 1000`。可选文字选区功能依赖 Tesseract。
+
+`--check-config` 仅打印本地参数，不请求模型服务。使用 `uv run --locked desktop-agent --help` 查看所有参数。
 
 ## 桌面执行
 

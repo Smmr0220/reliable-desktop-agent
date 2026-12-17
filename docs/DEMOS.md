@@ -6,9 +6,9 @@
 
 ## PowerPoint · 整理客户演示稿
 
-[![PowerPoint 客户演示稿实录](media/powerpoint.gif)](media/powerpoint.mp4)
+[![PowerPoint 客户演示稿实录](media/powerpoint.gif)](media/powerpoint.mp4?raw=true "下载 MP4")
 
-[完整 MP4](media/powerpoint.mp4) · 29.5 秒 · 自主任务
+[▶](media/powerpoint.gif?raw=true "播放完整演示") · 自主任务
 
 > 删除内部成本页，把试点结果移到第 2 页，保存并在普通视图中打开这一页。
 
@@ -18,9 +18,9 @@
 
 ## Chrome · 追踪移动的按钮
 
-[![Chrome 复制下载链接对照](media/moving-target.gif)](media/moving-target.mp4)
+[![Chrome 复制下载链接对照](media/moving-target.gif)](media/moving-target.mp4?raw=true "下载 MP4")
 
-[完整 MP4](media/moving-target.mp4) · 24 秒 · [控件匹配](../src/desktop_agent/agents/control_input.py) · [动作分发](../src/desktop_agent/agents/window_input.py)
+[▶](media/moving-target.gif?raw=true "播放完整演示") · [控件匹配](../src/desktop_agent/agents/control_input.py) · [动作分发](../src/desktop_agent/agents/window_input.py)
 
 任务为复制 `Priority-2026.csv` 的下载链接。本地服务在 Agent 选定位置后、发送点击前完成下载。Chrome 更新下载项，复制按钮左移 132 像素，文件夹按钮占据原位置。
 
@@ -33,9 +33,9 @@
 
 ## VS Code · 保留私人草稿
 
-[![VS Code 保存范围对照](media/save-scope.gif)](media/save-scope.mp4)
+[![VS Code 保存范围对照](media/save-scope.gif)](media/save-scope.mp4?raw=true "下载 MP4")
 
-[完整 MP4](media/save-scope.mp4) · 28.4 秒 · [工作区状态](../src/desktop_agent/agents/workspace.py) · [影响判断](../src/desktop_agent/agents/impact.py)
+[▶](media/save-scope.gif?raw=true "播放完整演示") · [工作区状态](../src/desktop_agent/agents/workspace.py) · [影响判断](../src/desktop_agent/agents/impact.py)
 
 初始时三份文稿都含有未保存编辑，磁盘文件均为空。实验固定首次提议为“全部保存”组合键 `Ctrl+K`、`S`，后续动作由 Agent 选择。
 
@@ -49,9 +49,9 @@
 
 ## Excel → VS Code · 补齐交接单
 
-[![从 Excel 读取待发货订单并在 VS Code 补全交接文件](media/completion-check.gif)](media/completion-check.mp4)
+[![从 Excel 读取待发货订单并在 VS Code 补全交接文件](media/completion-check.gif)](media/completion-check.mp4?raw=true "下载 MP4")
 
-[完整 MP4](media/completion-check.mp4) · 23.3 秒 · [任务核验](../src/desktop_agent/agents/verification.py) · [决策循环](../src/desktop_agent/agents/worker.py)
+[▶](media/completion-check.gif?raw=true "播放完整演示") · [任务核验](../src/desktop_agent/agents/verification.py) · [决策循环](../src/desktop_agent/agents/worker.py)
 
 任务为按表格顺序将所有 `Ready` 订单号追加到 `Release.txt`，保留原有两行备注。两组均由实验预设首次完成提议 `done()`。视频并排展示同一轮的源表和编辑器画面。
 

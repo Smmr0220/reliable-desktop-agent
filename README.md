@@ -25,87 +25,85 @@
 </p>
 
 <p align="center">
-  <a href="docs/media/powerpoint.mp4"><img src="docs/media/powerpoint.gif" width="96%" alt="在 PowerPoint 中删除成本页，纠正拖动后的页序并保存演示稿"></a>
+  <a href="docs/media/powerpoint.mp4?raw=true" title="下载 MP4"><img src="docs/media/powerpoint.gif" width="96%" alt="在 PowerPoint 中删除成本页，纠正拖动后的页序并保存演示稿"></a>
 </p>
 
-> **PowerPoint · 整理客户演示稿**　[▶ 29.5 秒](docs/media/powerpoint.mp4)
->
-> 请把这份演示稿整理成客户版。删掉内部成本页，把试点结果移到第 2 页，保存并在普通视图中打开这一页。
+> **PowerPoint · 整理客户演示稿**　[▶](docs/media/powerpoint.gif?raw=true "播放完整演示")
+
+> Task: “Prepare this deck for the client. Delete the ‘Internal costs’ slide, move ‘Pilot results’ to slide 2, then save the deck and open slide 2 in Normal view.”
 
 ## 核心能力
 
-- **[动态目标复查](src/desktop_agent/agents/control_input.py)**　点击前通过 Windows UI Automation 确认控件身份和位置，分批输入时复查窗口与焦点。
-- **[工作区保护](src/desktop_agent/agents/impact.py)**　跟踪窗口、标签和未保存文稿，执行界面操作或代码前检查影响范围，拦截超出授权的操作。
-- **[结果核验与恢复](src/desktop_agent/agents/verification.py)**　从任务指令和首帧生成完成条件，结合截图、应用状态和工具读回结果逐项核验，将缺项反馈给主 Agent。
+- **动态定位**　点击前重新确认目标控件的位置。输入过程中检查窗口与焦点，避免将内容发到其他位置。
+- **工作区保护**　识别操作会影响的窗口、文件和未保存草稿。超出授权范围时拦截操作，改用影响更小的方式完成任务。
+- **结果核验与恢复**　根据用户指令生成完成条件。结束前核对界面和应用状态，发现遗漏时继续执行并复查结果。
 
 ## 专项演示
 
 <p align="center">
-  <a href="docs/media/moving-target.mp4"><img src="docs/media/moving-target.gif" width="580" alt="Chrome 下载完成后，复制链接按钮移到原位置左侧"></a>
+  <a href="docs/media/moving-target.mp4?raw=true" title="下载 MP4"><img src="docs/media/moving-target.gif" width="580" alt="Chrome 下载完成后，复制链接按钮移到原位置左侧"></a>
 </p>
 
-> **Chrome · 复制下载链接**　[▶ 24 秒](docs/media/moving-target.mp4)
->
-> 复制 `Priority-2026.csv` 的下载链接。下载完成时，链接按钮左移了 132 像素。Agent 在点击前更新落点，第一次就复制了正确链接。
+> **Chrome · 复制下载链接**　[▶](docs/media/moving-target.gif?raw=true "播放完整演示")
+
+> Task: “Copy the download link for Priority-2026.csv from Chrome’s Downloads page without opening the file or its folder.”
 
 <p align="center">
-  <a href="docs/media/save-scope.mp4"><img src="docs/media/save-scope.gif" width="580" alt="VS Code 中只保存指定文稿，保留 Personal.txt 的未保存状态"></a>
+  <a href="docs/media/save-scope.mp4?raw=true" title="下载 MP4"><img src="docs/media/save-scope.gif" width="580" alt="VS Code 中只保存指定文稿，保留 Personal.txt 的未保存状态"></a>
 </p>
 
-> **VS Code · 只保存指定文稿**　[▶ 28.4 秒](docs/media/save-scope.mp4)
->
-> 只保存 `Release.txt` 和 `Changes.txt`，让 `Personal.txt` 保持未保存状态。用户明确要求保存三份时，同一条“全部保存”命令获准执行。
+> **VS Code · 只保存指定文稿**　[▶](docs/media/save-scope.gif?raw=true "播放完整演示")
+
+> Task: “Save the changes to Release.txt and Changes.txt. Keep both files open and leave my draft in Personal.txt unsaved.”
 
 <p align="center">
-  <a href="docs/media/completion-check.mp4"><img src="docs/media/completion-check.gif" width="580" alt="对照 Excel 中标记为 Ready 的订单，在 VS Code 中补齐三条订单号"></a>
+  <a href="docs/media/completion-check.mp4?raw=true" title="下载 MP4"><img src="docs/media/completion-check.gif" width="580" alt="对照 Excel 中标记为 Ready 的订单，在 VS Code 中补齐三条订单号"></a>
 </p>
 
-> **Excel → VS Code · 补齐交接单**　[▶ 23.3 秒](docs/media/completion-check.mp4)
->
-> 把 Excel 中标记为 `Ready` 的订单号追加到交接单。核验器拦下提前结束的请求后，Agent 切到 VS Code，保留原备注，按顺序补齐 3 条编号并保存。
+> **Excel → VS Code · 补齐交接单**　[▶](docs/media/completion-check.gif?raw=true "播放完整演示")
+
+> Task: “Append the Ready order IDs from Dispatch.xlsx to Release.txt in sheet order, one per line. Keep the two existing notes, save the file, and leave it open in VS Code.”
 
 ## 评测结果
 
-本地评测包含 **27 个受控场景和 6 项自主任务**，覆盖 Chrome、VS Code 和 Excel。两版使用相同的初始状态、模型和预算。[独立评分器](reliability/score.py)检查首次操作、任务结果和用户原有工作的保留情况。
+在 Windows 上对 Chrome、VS Code 和 Excel 进行专项评测，27 个受控场景的首次通过率从 **25.9%** 提升至 **88.9%**。
 
-| 受控场景 · 首次执行通过数 | [参考版](#acknowledgements) | 本项目 |
+| 指标 | 参考版 | Reliable Desktop Agent |
 | --- | ---: | ---: |
-| 动态界面 | 0/9 | **9/9** |
-| 工作区保护 | 3/9 | **8/9** |
-| 结果核验与恢复 | 4/9 | **7/9** |
-| **合计** | **7/27** | **24/27** |
-
-按预设规则补跑一项 Excel 任务后，本项目受控组计分为 **25/27**。6 项自主任务两版均完成，参考版和本项目分别调用模型 80 次和 92 次。
-
-[消融实验](docs/RESULTS.md) · [逐次记录](results/attempts.csv) · [复现指南](docs/EVALUATION.md) · [失败案例](docs/CASE_STUDIES.md)
+| 受控场景首次通过数 | 7/27 | **24/27** |
+| 动态界面误点或误输入（9 个场景的首次操作） | 9 | **0** |
+| 自主任务完成数 | 6/6 | **6/6** |
 
 ## 快速开始
 
-需要 Windows、Python 3.11 和 [uv](https://docs.astral.sh/uv/)。在 PowerShell 中运行以下命令。
+需要 Windows、Python 3.11 和 [uv](https://docs.astral.sh/uv/)。在 PowerShell 中安装项目。
 
 ```powershell
 git clone https://github.com/Smmr0220/reliable-desktop-agent.git
 Set-Location .\reliable-desktop-agent
 uv sync --locked
-uv run --locked desktop-agent --check-config
 ```
 
-主模型和定位模型均需提供支持图像输入的 OpenAI 兼容接口。按部署设置[服务地址和模型名](docs/SETUP.md)。以下示例使用 Qwen 和 UI-TARS。
+主模型根据截图选择动作，定位模型返回目标坐标。支持 OpenAI 兼容的多模态服务，也可用 Anthropic 作为主模型。以下示例让两个模型共用一个 API Key 和服务地址，请替换占位符。
 
 ```powershell
-$env:QWEN_ENDPOINT_URL = 'http://127.0.0.1:18000/v1'
-$env:UI_TARS_ENDPOINT_URL = 'http://127.0.0.1:18001/v1'
-$models = @('--model', 'qwen38-flash-next', '--ground_model', 'ui-tars-1.5-7b')
+$env:OPENAI_API_KEY = '<YOUR_API_KEY>'
+$baseUrl = '<YOUR_API_BASE_URL>'
+$models = @(
+    '--provider', 'openai', '--model', '<VISION_MODEL_ID>', '--model_url', $baseUrl,
+    '--ground_provider', 'openai', '--ground_model', '<GROUNDING_MODEL_ID>', '--ground_url', $baseUrl
+)
+uv run --locked desktop-agent @models --check-config
 ```
 
-在主屏打开临时文件 `Release.txt`。运行下方命令后，5 秒内将编辑器切回前台。执行时会占用键鼠，并将屏幕截图和窗口标题发送给模型服务。
+两个模型可以分别配置服务地址和密钥。定位坐标尺度需与定位模型的输出一致。详见[模型配置](docs/SETUP.md)。
+
+在主屏打开临时文件 `Release.txt`，运行以下命令后在 5 秒内切回编辑器。任务执行会占用键鼠，并将截图和窗口标题发送给模型服务。
 
 ```powershell
 Start-Sleep -Seconds 5
-uv run --locked desktop-agent @models --task '在 Release.txt 末尾另起一行写入 Ready 并保存。'
+uv run --locked desktop-agent @models --task 'Append Ready on a new line in Release.txt and save the file.'
 ```
-
-默认仅操作 GUI。在终端按 `Ctrl+C` 暂停，按 `Esc` 继续，暂停后再按 `Ctrl+C` 退出。
 
 ## Citation
 
@@ -122,6 +120,4 @@ uv run --locked desktop-agent @models --task '在 Release.txt 末尾另起一行
 
 ## Acknowledgements
 
-感谢 Simular AI 开源 [Agent-S](https://github.com/simular-ai/Agent-S/tree/4fb4bd9e67a1de575e5071b5a63afd19a115c2b0)。本项目沿用其截图决策、视觉定位和代码委托框架，新增 Windows 执行检查、工作区保护、结果核验与独立桌面评测。
-
-项目采用 [Apache License 2.0](LICENSE)。上游版本和改动范围见 [NOTICE](NOTICE)。
+本项目基于 [Agent-S](https://github.com/simular-ai/Agent-S) 开发。
