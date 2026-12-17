@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Reliable Desktop Agent</title>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="#10263d"/>
+  <g fill="none" stroke="#e5f4ff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M27 46H16a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5h31a5 5 0 0 1 5 5v11M11 23h41"/>
+    <path d="M18 18h.1m5.9 0h.1" stroke-width="3"/>
+  </g>
+  <path d="m29 29 25 10-9 3.5 6.5 8-5.5 4.3-6.4-8.2-5.4 8z" fill="#60e6bc" stroke="#60e6bc" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>
