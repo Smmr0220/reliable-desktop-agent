@@ -1,7 +1,7 @@
 include LICENSE NOTICE README.md .env.example .python-version .gitignore .gitattributes
 include run_agent.py uv.lock
 recursive-include docs *.md *.csv
-recursive-include docs/media *.gif *.mp4
+recursive-include docs/media *.gif *.mp4 *.svg
 recursive-include evaluation *.py *.sh
 recursive-include reliability *.py *.json *.xlsx *.txt
 recursive-include tests *.py *.json

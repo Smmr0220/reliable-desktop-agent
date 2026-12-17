@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="178" viewBox="0 0 1080 178" role="img" aria-labelledby="name">
+  <title id="name">Reliable Desktop Agent</title>
+  <defs>
+    <linearGradient id="paper" x2="1" y2=".35">
+      <stop stop-color="#0c182b"/>
+      <stop offset=".55" stop-color="#10233c"/>
+      <stop offset="1" stop-color="#0c303d"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.15" fill="#9fbcdc" opacity=".33"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="soft"><rect x="540" width="540" height="178" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="1080" height="178" rx="18" fill="url(#paper)"/>
+  <rect width="1080" height="178" rx="18" mask="url(#soft)" fill="url(#grid)"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="40" y="88" fill="#f6faff" font-weight="700" font-size="57" letter-spacing="-1.6">Reliable Desktop Agent</text>
+    <g font-size="22" font-weight="500" fill="#c6daeb">
+      <text x="75" y="135">Windows</text>
+      <text x="257" y="135">Python 3.11</text>
+      <text x="458" y="135">Apache 2.0</text>
+    </g>
+  </g>
+  <g fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M43 119h22v15H43z M49 138h10 M54 135v3 M229 121l-6 6 6 6 M241 121l6 6-6 6 M237 118l-5 18 M423 117h13l6 6v15h-19z M436 117v6h6 M428 127h9m-9 5h6" stroke="#69e5c1"/>
+    <path d="M193 117v21M395 117v21" stroke="#435b76"/>
+    <rect x="814" y="24" width="213" height="127" rx="13" stroke="#7da6bc" fill="#102438"/>
+    <path d="M814 53h213" stroke="#45687d"/>
+    <path d="M832 39h1m10 0h1m10 0h1" stroke="#86adbf" stroke-width="5"/>
+    <path d="M836 72h68M836 86h40" stroke="#56778e" stroke-width="5"/>
+    <rect x="753" y="100" width="77" height="34" rx="9" stroke="#a5bed6" stroke-dasharray="5 6" fill="#0f2138"/>
+    <path d="M842 117h62m-7-7 7 7-7 7" stroke="#68e6c1" stroke-width="3"/>
+    <rect x="918" y="99" width="82" height="36" rx="9" fill="#64e4bc" stroke="#81f5d2"/>
+    <path d="M949 116l7 7 13-13" stroke="#0d3541" stroke-width="4"/>
+    <path d="M978 122l7 39 10-13 16-3z" fill="#fff" stroke="#0c192c" stroke-width="3"/>
+  </g>
+</svg>
